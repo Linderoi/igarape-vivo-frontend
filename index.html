@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Igarapé Vivo 2.0</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header>
+    <h1>🌊 Igarapé Vivo 2.0</h1>
+    <p>Monitoramento Inteligente de Enchentes</p>
+</header>
+
+<div class="container">
+
+    <div class="card">
+
+        <h2>Novo Sensor</h2>
+
+        <input type="text" id="local" placeholder="Local do Sensor">
+
+        <input type="number" id="nivel" placeholder="Nível da Água">
+
+        <button onclick="adicionarSensor()">Registrar</button>
+
+    </div>
+
+    <div class="card">
+
+        <h2>Status dos Sensores</h2>
+
+        <div id="listaSensores"></div>
+
+    </div>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
