@@ -1,7 +1,19 @@
 function adicionarSensor(){
 
-    let local = document.getElementById("local").value
-    let nivel = document.getElementById("nivel").value
+    let local = document.getElementById("local").value.trim()
+    let nivelRaw = document.getElementById("nivel").value.trim()
+
+    if(!local){
+        alert("Por favor, informe o local do sensor.")
+        return
+    }
+
+    let nivel = parseFloat(nivelRaw)
+
+    if(isNaN(nivel) || nivel < 0){
+        alert("Por favor, informe um nível de água válido (número >= 0).")
+        return
+    }
 
     let status = ""
     let classe = ""
@@ -29,13 +41,30 @@ function adicionarSensor(){
 
     sensor.className = "sensor " + classe
 
-    sensor.innerHTML = `
-<h3>${local}</h3>
-<p>Nível da água: ${nivel} cm</p>
-<p>Status: ${status}</p>
-<p>Horário: ${new Date().toLocaleTimeString()}</p>
-`
+    let h3 = document.createElement("h3")
+    h3.textContent = local
+
+    let pNivel = document.createElement("p")
+    pNivel.textContent = "Nível da água: " + nivel + " cm"
+
+    let pStatus = document.createElement("p")
+    pStatus.textContent = "Status: " + status
+
+    let pHorario = document.createElement("p")
+    pHorario.textContent = "Horário: " + new Date().toLocaleTimeString()
+
+    sensor.appendChild(h3)
+    sensor.appendChild(pNivel)
+    sensor.appendChild(pStatus)
+    sensor.appendChild(pHorario)
 
     document.getElementById("listaSensores").appendChild(sensor)
 
+    document.getElementById("local").value = ""
+    document.getElementById("nivel").value = ""
+
 }
+
+document.addEventListener("DOMContentLoaded", function(){
+    document.getElementById("btnRegistrar").addEventListener("click", adicionarSensor)
+})
